@@ -12,6 +12,15 @@ export default defineNuxtConfig({
     server      : {
       strictPort: true,
     },
+    css: {
+      preprocessorOptions: {
+        scss: {
+          additionalData: `
+            @use "@/presentation/assets/style/main.scss" as *;
+          `,
+        },
+      },
+    },
   },
   // @ts-ignore
   eslint: {
