@@ -35,7 +35,18 @@ export default defineNuxtConfig({
   ignore : ['**/src-tauri/**'],
   srcDir : 'src/',
   dir    : {
-    pages: 'presentation/views',
+    pages   : 'presentation/views',
+    layouts : 'presentation/layouts',
+    assets  : 'presentation/assets',
+  },
+  components: [
+    { path: '~/presentation/components', pathPrefix: false },
+  ],
+  imports: {
+    dirs: [
+      'presentation/composables',
+      'presentation/viewmodels',
+    ],
   },
   build: {
     transpile: ['tsyringe', 'reflect-metadata'],
